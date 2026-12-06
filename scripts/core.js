@@ -110,5 +110,5 @@ function chg(coin) {
   return `<span class="${n >= 0 ? "up" : "dn"}">${n >= 0 ? "+" : ""}${n.toFixed(2)}%</span>`;
 }
 function workerTable() {
-  return `<table class="dense"><thead><tr><th>Worker</th><th>Coin</th><th class="right">Rate</th><th class="right">Reject</th><th class="right">Temp</th><th>State</th></tr></thead><tbody>${state.workers.map((w) => `<tr><td>${escapeHtml(w.id)}</td><td>${escapeHtml(w.coin)}</td><td class="right">${fmt(w.th, 1)} ${escapeHtml(COINS[w.coin].unit)}</td><td class="right">${fmt(w.reject, 1)}%</td><td class="right">${w.temp}°</td><td><span class="pill ${w.status === "up" ? "ok" : "warn"}">${escapeHtml(w.status)}</span></td></tr>`).join("")}</tbody></table>`;
+  return `<table class="dense"><thead><tr><th>Worker</th><th>Coin</th><th class="right">Rate</th><th class="right">Reject</th><th class="right">Temp</th><th>State</th></tr></thead><tbody>${state.workers.map((w) => `<tr><td>${escapeHtml(w.id)}</td><td>${escapeHtml(w.coin)}</td><td class="right">${fmt(w.th, 1)} ${escapeHtml(Object.hasOwn(COINS, w.coin) ? COINS[w.coin].unit : "—")}</td><td class="right">${fmt(w.reject, 1)}%</td><td class="right">${escapeHtml(w.temp)}°</td><td><span class="pill ${w.status === "up" ? "ok" : "warn"}">${escapeHtml(w.status)}</span></td></tr>`).join("")}</tbody></table>`;
 }
